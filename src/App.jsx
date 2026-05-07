@@ -19,10 +19,11 @@ const App = () => {
   };
 
   useEffect(() => {
-    setInterval(() => {
-      // null
+    let variable = setInterval(() => {
+      nextMovie();
     }, 1000);
-  }, null);
+    return () => (clearInterval(variable));
+  }, []);
 
   const prevMovie = () => {
     if (currentIndex === 0) {
