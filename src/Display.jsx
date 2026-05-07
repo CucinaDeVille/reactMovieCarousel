@@ -1,0 +1,11 @@
+import "./Display.css";
+
+const Display = (props) => {
+  return (
+    <div className="CounterNum Counter">
+      {props.myVal} <br></br>
+    </div>
+  );
+};
+
+export default Display;
