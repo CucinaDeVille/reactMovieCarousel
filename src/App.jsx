@@ -34,9 +34,9 @@ const App = () => {
 
   return (
     <div>
-      <Button myText={"Nächster Film"} callBack={null} />
-      <Button myText={"Vorheriger Film"} callBack={null} />
-      <Display myVal={null} />
+      <Button myText={"Nächster Film"} callBack={nextMovie} />
+      <Button myText={"Vorheriger Film"} callBack={prevMovie} />
+      <Display myVal={MOVIES[currentIndex]} />
       <Display myVal={duration} />
     </div>
   );
