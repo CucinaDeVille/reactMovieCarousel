@@ -10,9 +10,10 @@ const MOVIES = [
   "Zurück in die Zukunft",
 ];
 
-const App = () => {
+export default function App () {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [count, setCount] = useState(false);
 
   const nextMovie = () => {
     setCurrentIndex((i) => (i + 1) % 5);
@@ -24,6 +25,16 @@ const App = () => {
     }, 1000);
     return () => (clearInterval(variable));
   }, []);
+
+  useEffect(function () {
+    if (!count) return;
+
+    let variable = setInterval(
+        function () {
+          setDuration(i => i+1);
+        }, 100);
+    return () => clearInterval(variable);
+  }, [count]);
 
   const prevMovie = () => {
     if (currentIndex === 0) {
@@ -37,10 +48,9 @@ const App = () => {
     <div>
       <Button myText={"Nächster Film"} callBack={nextMovie} />
       <Button myText={"Vorheriger Film"} callBack={prevMovie} />
+      <button onClick={() => setCount(i => !i)}>{count ? 'ON' : 'OFF'}</button>
       <Display myVal={MOVIES[currentIndex]} />
       <Display myVal={duration} />
     </div>
   );
 };
-
-export default App;
