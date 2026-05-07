@@ -47,8 +47,8 @@ export default function App () {
 
   return (
     <div>
-      <Button myText={"Nächster Film"} callBack={nextMovie} />
       <Button myText={"Vorheriger Film"} callBack={prevMovie} />
+      <Button myText={"Nächster Film"} callBack={nextMovie} />
       <Switch count={count} callBack={setCount}/>
       <Display myVal={MOVIES[currentIndex]} />
       <Display myVal={duration} />
