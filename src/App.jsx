@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Display from "./Display.jsx";
 import Button from "./Button.jsx";
+import Switch from "./Switch.jsx";
 
 const MOVIES = [
   "Der Pate",
@@ -48,7 +49,7 @@ export default function App () {
     <div>
       <Button myText={"Nächster Film"} callBack={nextMovie} />
       <Button myText={"Vorheriger Film"} callBack={prevMovie} />
-      <button onClick={() => setCount(i => !i)}>{count ? 'ON' : 'OFF'}</button>
+      <Switch count={count} callBack={setCount}/>
       <Display myVal={MOVIES[currentIndex]} />
       <Display myVal={duration} />
     </div>
