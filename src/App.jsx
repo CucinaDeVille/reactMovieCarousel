@@ -25,10 +25,10 @@ const App = () => {
   }, null);
 
   const prevMovie = () => {
-    if (null) {
-      // null
+    if (currentIndex === 0) {
+      setCurrentIndex(MOVIES.length-1);
     } else {
-      // null
+      setCurrentIndex(i => i - 1);
     }
   };
 
